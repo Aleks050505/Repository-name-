@@ -1,0 +1,15 @@
+C:\Users\st\newRep\obj\Debug\net9.0\newRep.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\st\newRep\obj\Debug\net9.0\newRep.AssemblyInfoInputs.cache
+C:\Users\st\newRep\obj\Debug\net9.0\newRep.AssemblyInfo.cs
+C:\Users\st\newRep\obj\Debug\net9.0\newRep.csproj.CoreCompileInputs.cache
+C:\Users\st\newRep\obj\Debug\net9.0\newRep.sourcelink.json
+C:\Users\st\newRep\bin\Debug\net9.0\newRep.exe
+C:\Users\st\newRep\bin\Debug\net9.0\newRep.deps.json
+C:\Users\st\newRep\bin\Debug\net9.0\newRep.runtimeconfig.json
+C:\Users\st\newRep\bin\Debug\net9.0\newRep.dll
+C:\Users\st\newRep\bin\Debug\net9.0\newRep.pdb
+C:\Users\st\newRep\obj\Debug\net9.0\newRep.dll
+C:\Users\st\newRep\obj\Debug\net9.0\refint\newRep.dll
+C:\Users\st\newRep\obj\Debug\net9.0\newRep.pdb
+C:\Users\st\newRep\obj\Debug\net9.0\newRep.genruntimeconfig.cache
+C:\Users\st\newRep\obj\Debug\net9.0\ref\newRep.dll
