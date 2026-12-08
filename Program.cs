@@ -1,17 +1,88 @@
-﻿
+﻿using System.Security.Cryptography;
 
-int[] chests = { 10, 50, 0, 120, 35, 5 }; 
-int total_amout = 0;
-int max_amout = 0;
-
-foreach (var chest in chests)
+namespace project_new_new
 {
-    total_amout += chest;
-    
-    if (max_amout < chest)
-    {
-        max_amout = chest;
+     internal class Program
+    {      
+        static void Main(string[] args)
+        {
+            //батарея
+            Battery myBattery = new Battery();
+
+            myBattery.Name = "HEV-Cell";
+            myBattery.Charge = 15;
+
+
+            //гравипушка
+            GravityGun gun = new GravityGun();
+
+            gun.InstalledBattery = myBattery;
+
+            //Зарядная станция Альянса
+            Charger station = new Charger();
+
+            station.Power = 50;
+
+
+
+            //вызываем на исполнение метод
+            myBattery.PrintStatus();
+            gun.Shoot();
+            gun.Shoot();
+            station.ChargeBattery(myBattery);
+            gun.Shoot();
+        }
+
+
     }
+    //грвипушка
+    public class GravityGun
+    {
+        public Battery InstalledBattery;
+    
+        //Стреляет
+     public void Shoot()
+        {
+            if(InstalledBattery != null && InstalledBattery.Charge >= 10)
+            {
+                InstalledBattery.Charge -= 10;
+                Console.WriteLine("Бах! Объект отброшен");
+            }
+            else
+            {
+                Console.WriteLine("Осечка! Нет заряда.");
+            }    
+        }
+    
+    }
+    
+    //батарея
+    public class Battery
+    {
+       public string Name;
+        public int Charge;
+
+        //показывает статус
+        public void PrintStatus()
+        {
+            Console.WriteLine($"{Name}: заряд {Charge}");
+        }
+        //заряжаем гравипушку 
+       
+
+    }
+
+    //Зарядная станция
+    public class Charger
+    {
+        public int Power;
+    
+        public void ChargeBattery(Battery battery)
+        {
+            Power -= 20;
+            battery.Charge += 20;
+            Console.WriteLine($"Вы подзарядились! теперь ваш запас энэргии: {battery.Charge}");
+        }
+    }   
+
 }
-Console.WriteLine(total_amout);
-Console.WriteLine(max_amout);
