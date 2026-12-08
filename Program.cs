@@ -1,4 +1,4 @@
-﻿using System.Security.Cryptography;
+﻿/*using System.Security.Cryptography;
 
 namespace project_new_new
 {
@@ -86,3 +86,84 @@ namespace project_new_new
     }   
 
 }
+*/
+using System.Runtime.InteropServices;
+using System.Security.Cryptography.X509Certificates;
+using static project_new_new.Warrior;
+
+namespace project_new_new
+{
+    internal class Program
+    {
+        static void Main(String[] args)
+        {
+            // создаём объект класса Warrior
+            Warrior Anton = new Warrior();
+
+            Anton.Name = "АНтон";
+            Anton.Health = 100;
+            Anton.Strength = 25;
+
+            Goblin Grib = new Goblin();
+
+            Grib.Name = "Гриб";
+            Grib.Health = 30;
+            Grib.Damage = 5;
+
+            Sword CepnoyMech = new Sword();
+
+            CepnoyMech.Name = "Цепная пила";
+            CepnoyMech.modifikator = 2;
+            CepnoyMech.ves = 33;
+
+
+
+            //вызываем на исполнение метод
+            Anton.Attack();
+            Anton.Podnat(CepnoyMech);
+            Anton.Attack();
+            Grib.Attack();
+
+
+        }
+    }
+    public class Warrior // создаём объект класса Warrior
+    {
+        //Свойства / ПОЛЕ / Даннные героя
+        public string Name;//объявляем полей
+        public int Health;
+        public int Strength;
+
+
+        //действия над данными/ действия героя/метод
+        public void Attack()//void - ничего
+        {
+            Console.WriteLine($"{Name} атакует! урон: {Strength}");
+        }
+
+        public void Podnat(Sword Mech)
+        {
+            Strength += Mech.modifikator;
+            Console.WriteLine($"{Name} поднял меч {Mech.Name}. Урон героя стал {Strength}");
+        }
+
+    }
+    public class Sword
+    {
+        public string Name;
+        public int modifikator;
+        public int ves;
+    }
+    public class Goblin
+    {
+        public string Name;
+        public int Health;
+        public int Damage;
+
+        public void Attack()
+        {
+            Console.WriteLine($"{Name} атакует на {Damage} урона");
+        }
+    }
+}
+
