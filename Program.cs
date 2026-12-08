@@ -131,12 +131,27 @@ namespace project_new_new
     {
         //Свойства / ПОЛЕ / Даннные героя
         public string Name;//объявляем полей
-        public int Health;
+        private int _health;
+        public int Health
+        {
+            get { retrun _Health; }
+            set;
+            {
+                if (value > 0)
+                {
+                    _health = 0;
+                }
+                else
+                {
+                    _health = value;
+                }
+            }
+        }
         public int Strength;
 
 
         //действия над данными/ действия героя/метод
-        public void Attack()//void - ничего
+        public void Attack(enemy)//void - ничего
         {
             Console.WriteLine($"{Name} атакует! урон: {Strength}");
         }
@@ -167,3 +182,4 @@ namespace project_new_new
     }
 }
 
+ 
