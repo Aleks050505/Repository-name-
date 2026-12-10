@@ -107,8 +107,8 @@ namespace project_new_new
             Goblin Grib = new Goblin();
 
             Grib.Name = "Гриб";
-            Grib.Health = 30;
-            Grib.Damage = 5;
+            Grib.Health = 90;
+            Grib.Damage = 29;
 
             Sword CepnoyMech = new Sword();
 
@@ -119,10 +119,10 @@ namespace project_new_new
 
 
             //вызываем на исполнение метод
-            Anton.Attack();
-            Anton.Podnat(CepnoyMech);
-            Anton.Attack();
-            Grib.Attack();
+            //Anton.Attack();
+            //Anton.Podnat(CepnoyMech);
+            Anton.Attack(Grib);
+            //Grib.Attack();
 
 
         }
@@ -134,10 +134,10 @@ namespace project_new_new
         private int _health;
         public int Health
         {
-            get { retrun _Health; }
-            set;
+            get { return _health; }
+            set
             {
-                if (value > 0)
+                if (value < 0)
                 {
                     _health = 0;
                 }
@@ -151,9 +151,22 @@ namespace project_new_new
 
 
         //действия над данными/ действия героя/метод
-        public void Attack(enemy)//void - ничего
+        public void Attack (Goblin enemy)//void - ничего
         {
-            Console.WriteLine($"{Name} атакует! урон: {Strength}");
+            while(Health > 0 && enemy.Health > 0)
+            {
+                if( Health > 0)
+                {
+                    enemy.Health -= Strength;
+                    Console.WriteLine($"{Name} атакует! HP противника {enemy.Health}");
+                } 
+                if(enemy.Health > 0)
+                {
+                    Health -= enemy.Damage;
+                    Console.WriteLine($"{enemy.Name } атакует! HP {Name}: {Health} ");
+                }
+            }
+           
         }
 
         public void Podnat(Sword Mech)
@@ -172,7 +185,22 @@ namespace project_new_new
     public class Goblin
     {
         public string Name;
-        public int Health;
+        private int _health;
+        public int Health
+        {
+            get { return _health; }
+            set
+            {
+                if (value < 0)
+                {
+                    _health = 0;
+                }
+                else
+                {
+                    _health = value;
+                }
+            }
+        }
         public int Damage;
 
         public void Attack()
